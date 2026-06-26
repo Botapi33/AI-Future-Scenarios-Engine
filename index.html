@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Future Scenarios | BondStats</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter,sans-serif;
+}
+
+body{
+
+background:
+radial-gradient(circle at top,#17253d 0%,#08111d 45%,#05080d 100%);
+
+color:white;
+
+min-height:100vh;
+
+}
+
+.wrapper{
+
+max-width:1450px;
+
+margin:auto;
+
+padding:45px;
+
+}
+
+header{
+
+margin-bottom:50px;
+
+}
+
+header h1{
+
+font-size:58px;
+
+font-weight:700;
+
+margin-bottom:15px;
+
+}
+
+header p{
+
+font-size:20px;
+
+color:#9eb0c8;
+
+max-width:700px;
+
+line-height:1.7;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+
+430px
+
+1fr;
+
+gap:35px;
+
+}
+
+.panel{
+
+background:rgba(255,255,255,.05);
+
+backdrop-filter:blur(22px);
+
+border-radius:28px;
+
+padding:35px;
+
+border:1px solid rgba(255,255,255,.08);
+
+}
+
+.panel h2{
+
+margin-bottom:30px;
+
+font-size:26px;
+
+}
+
+.control{
+
+margin-bottom:35px;
+
+}
+
+.control label{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-bottom:10px;
+
+font-weight:600;
+
+}
+
+.control span{
+
+color:#8ecbff;
+
+}
+
+input[type=range]{
+
+width:100%;
+
+accent-color:#65b8ff;
+
+}
+
+.snapshot{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:20px;
+
+margin-top:35px;
+
+}
+
+.metric{
+
+background:rgba(255,255,255,.05);
+
+border-radius:22px;
+
+padding:25px;
+
+}
+
+.metric h3{
+
+font-size:16px;
+
+color:#8ea7c3;
+
+margin-bottom:10px;
+
+}
+
+.metric strong{
+
+font-size:34px;
+
+font-weight:700;
+
+}
+
+.bar{
+
+margin-top:16px;
+
+height:8px;
+
+background:#22354e;
+
+border-radius:30px;
+
+overflow:hidden;
+
+}
+
+.fill{
+
+height:100%;
+
+background:linear-gradient(90deg,#49e3ff,#7d8bff);
+
+width:40%;
+
+transition:.4s;
+
+}
+
+@media(max-width:1000px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+}
+
+.wrapper{
+
+padding:25px;
+
+}
+
+header h1{
+
+font-size:42px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header>
+
+<h1>Future Scenario Studio</h1>
+
+<p>
+
+Build possible future financial scenarios by adjusting technology adoption, regulation and macroeconomic assumptions. Explore how different variables may influence tomorrow's financial system.
+
+</p>
+
+</header>
+
+<div class="grid">
+
+<div class="panel">
+
+<h2>Scenario Builder</h2>
+<div class="control">
+<label>
+AI Adoption
+<span id="aiValue">60%</span>
+</label>
+<input id="ai" type="range" min="0" max="100" value="60">
+</div>
+
+<div class="control">
+<label>
+Tokenization
+<span id="tokenValue">45%</span>
+</label>
+<input id="token" type="range" min="0" max="100" value="45">
+</div>
+
+<div class="control">
+<label>
+CBDC Adoption
+<span id="cbdcValue">35%</span>
+</label>
+<input id="cbdc" type="range" min="0" max="100" value="35">
+</div>
+
+<div class="control">
+<label>
+Stablecoin Expansion
+<span id="stableValue">55%</span>
+</label>
+<input id="stable" type="range" min="0" max="100" value="55">
+</div>
+
+<div class="control">
+<label>
+Regulation Strength
+<span id="regValue">50%</span>
+</label>
+<input id="reg" type="range" min="0" max="100" value="50">
+</div>
+
+<div class="control">
+<label>
+Economic Growth
+<span id="growthValue">50%</span>
+</label>
+<input id="growth" type="range" min="0" max="100" value="50">
+</div>
+
+</div>
+
+<div>
+
+<div class="panel">
+
+<h2>Future Snapshot 2035</h2>
+
+<div class="snapshot">
+
+<div class="metric">
+<h3>Automation</h3>
+<strong id="automationScore">0</strong>
+<div class="bar"><div class="fill" id="automationBar"></div></div>
+</div>
+
+<div class="metric">
+<h3>Digital Money</h3>
+<strong id="moneyScore">0</strong>
+<div class="bar"><div class="fill" id="moneyBar"></div></div>
+</div>
+
+<div class="metric">
+<h3>Market Efficiency</h3>
+<strong id="efficiencyScore">0</strong>
+<div class="bar"><div class="fill" id="efficiencyBar"></div></div>
+</div>
+
+<div class="metric">
+<h3>Financial Stability</h3>
+<strong id="stabilityScore">0</strong>
+<div class="bar"><div class="fill" id="stabilityBar"></div></div>
+</div>
+
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:35px;">
+
+<h2>Scenario Timeline</h2>
+
+<div class="timeline">
+
+<div class="year">
+<strong>2026</strong>
+<p id="y2026">Early AI and digital infrastructure pilots.</p>
+</div>
+
+<div class="year">
+<strong>2030</strong>
+<p id="y2030">Broader institutional adoption begins.</p>
+</div>
+
+<div class="year">
+<strong>2035</strong>
+<p id="y2035">Digital infrastructure becomes systemically relevant.</p>
+</div>
+
+<div class="year">
+<strong>2040</strong>
+<p id="y2040">Financial markets become increasingly automated.</p>
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+.timeline{
+display:grid;
+gap:18px;
+}
+
+.year{
+padding:22px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.year strong{
+display:block;
+font-size:26px;
+margin-bottom:10px;
+color:#8ecbff;
+}
+
+.year p{
+color:#9eb0c8;
+line-height:1.7;
+}
+
+@media(max-width:700px){
+
+.snapshot{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+<div class="panel" style="margin-top:35px;">
+
+<h2>Scenario Report</h2>
+
+<p id="report" style="color:#9eb0c8;line-height:1.8;font-size:18px;">
+Scenario analysis will appear here.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const ids = [
+"ai",
+"token",
+"cbdc",
+"stable",
+"reg",
+"growth"
+];
+
+function get(id){
+return document.getElementById(id);
+}
+
+function clamp(value){
+return Math.max(0,Math.min(100,Math.round(value)));
+}
+
+function updateScenario(){
+
+const ai = Number(get("ai").value);
+const token = Number(get("token").value);
+const cbdc = Number(get("cbdc").value);
+const stable = Number(get("stable").value);
+const reg = Number(get("reg").value);
+const growth = Number(get("growth").value);
+
+get("aiValue").innerHTML = ai + "%";
+get("tokenValue").innerHTML = token + "%";
+get("cbdcValue").innerHTML = cbdc + "%";
+get("stableValue").innerHTML = stable + "%";
+get("regValue").innerHTML = reg + "%";
+get("growthValue").innerHTML = growth + "%";
+
+const automation = clamp(ai * .65 + token * .20 + growth * .15);
+const money = clamp(cbdc * .45 + stable * .35 + token * .20);
+const efficiency = clamp(ai * .25 + token * .30 + stable * .15 + growth * .30);
+const stability = clamp(reg * .45 + growth * .25 + cbdc * .15 - stable * .10 + ai * .10);
+
+get("automationScore").innerHTML = automation;
+get("moneyScore").innerHTML = money;
+get("efficiencyScore").innerHTML = efficiency;
+get("stabilityScore").innerHTML = stability;
+
+get("automationBar").style.width = automation + "%";
+get("moneyBar").style.width = money + "%";
+get("efficiencyBar").style.width = efficiency + "%";
+get("stabilityBar").style.width = stability + "%";
+
+get("y2026").innerHTML =
+ai > 70 ? "AI tools become widely tested across financial institutions." :
+"Early AI and digital infrastructure pilots continue.";
+
+get("y2030").innerHTML =
+token > 65 ? "Tokenized assets gain stronger institutional adoption." :
+"Selective adoption of tokenized infrastructure expands gradually.";
+
+get("y2035").innerHTML =
+money > 70 ? "Digital money becomes a major part of payment and settlement systems." :
+"Digital money remains important but coexists with traditional rails.";
+
+get("y2040").innerHTML =
+automation > 75 ? "Financial markets become highly automated with stronger oversight requirements." :
+"Automation grows, but human oversight remains central.";
+
+let report = "";
+
+if(automation > 75 && stability > 65){
+report = "This scenario describes a highly automated but relatively well-governed financial system. AI adoption and digital infrastructure improve efficiency, while regulation helps preserve stability.";
+}else if(automation > 75 && stability < 50){
+report = "This scenario creates a high-automation environment with elevated governance risk. Markets may become faster and more efficient, but financial stability could depend heavily on supervision, resilience and safeguards.";
+}else if(money > 75){
+report = "This scenario highlights a major shift toward digital money. CBDCs, stablecoins and tokenized assets become more important for payments, settlement and market infrastructure.";
+}else if(efficiency > 75){
+report = "This scenario points toward a more efficient financial system, driven by digital infrastructure, automation and stronger market connectivity.";
+}else{
+report = "This scenario reflects gradual transformation. AI, tokenization and digital money evolve alongside traditional financial infrastructure rather than replacing it quickly.";
+}
+
+get("report").innerHTML = report;
+
+}
+
+ids.forEach(id=>{
+get(id).addEventListener("input",updateScenario);
+});
+
+updateScenario();
+
+</script>
+
+</body>
+</html>
